@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitCarbon · Admin Panel</title><link rel="stylesheet" href="assets/css/portal.css"></head>
+<body>
+<div class="top">
+  <div><h1>Admin Panel</h1><small>BitCarbon · CCU Verification Portal</small></div>
+  <div class="right"><span class="badge">Polygon Amoy Testnet</span><span id="who"></span>
+  <button class="btn2 out" id="logout">Logout</button></div>
+</div>
+<main>
+  <div class="panel">
+    <h2>CCU Verification Dashboard</h2>
+    <p>Review, approve or reject carbon credit submissions from users.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><span>Pending Review</span><b id="sP">0</b><span>Awaiting your decision</span></div>
+    <div class="stat"><span>Approved &amp; Minted</span><b id="sA">0</b><span>BCOX successfully minted</span></div>
+    <div class="stat"><span>Rejected</span><b id="sR">0</b><span>Invalid or duplicate CCUs</span></div>
+  </div>
+  <div class="panel">
+    <div class="tabs" id="tabs">
+      <button data-s="pending" class="on">Pending</button>
+      <button data-s="approved">Approved</button>
+      <button data-s="rejected">Rejected</button>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>User</th><th>Wallet</th><th>Serial No.</th><th>Standard</th><th>Project ID</th>
+        <th>Vintage</th><th>CCUs</th><th>Notes</th><th>Submitted</th><th>Action</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="10">Loading…</td></tr></tbody>
+    </table></div>
+  </div>
+</main>
+<footer>BitCarbon (BCOX) · Verification Portal</footer>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/wallet.js"></script>
+</body></html>

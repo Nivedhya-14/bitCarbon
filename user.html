@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitCarbon · User Portal</title><link rel="stylesheet" href="assets/css/portal.css"></head>
+<body>
+<div class="top">
+  <div><h1>bitCarbon</h1><small>BCOX · Carbon Credit Exchange</small></div>
+  <div class="right"><span class="badge">Polygon Amoy Testnet</span><span id="who"></span>
+  <button class="btn2 out" id="logout">Logout</button></div>
+</div>
+<main>
+  <div class="stats">
+    <div class="stat"><span>Your BCOX Balance</span><b id="sBal">—</b><span>BitCarbon tokens held</span></div>
+    <div class="stat"><span>Total CCUs Deposited</span><b id="sDep">—</b><span>All-time carbon credits</span></div>
+    <div class="stat"><span>Total Retired</span><b id="sRet">—</b><span>Permanently offset</span></div>
+    <div class="stat"><span>Circulating Supply</span><b id="sCirc">—</b><span>Live BCOX in market</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>MetaMask Wallet</h2>
+    <p id="wStatus">No wallet linked yet.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn2" id="wConnect" type="button">Connect MetaMask</button>
+      <button class="btn2" id="wAdd" type="button">Add BCOX to MetaMask</button>
+    </div>
+    <p>On-chain BCOX balance: <b id="wBal">—</b></p>
+    <p class="msg" id="wMsg"></p>
+  </div>
+
+  <div class="panel">
+    <h2>Submit Carbon Credit Request</h2>
+    <p>Fill in your CCU details. Our admin team will verify the certificate and mint your BCOX tokens within 24–48 hours.</p>
+    <div class="note">ℹ️ Your submission will be reviewed and verified before BCOX is minted to your wallet.</div>
+    <form id="ccuForm">
+      <label>Your Wallet Address (receives BCOX)</label>
+      <input name="wallet_address" placeholder="0x..." required>
+      <div class="row">
+        <div><label>CCU Serial Number</label><input name="serial_number" required></div>
+        <div><label>Certification Standard</label>
+          <select name="standard" required>
+            <option value="verra">Verra VCS</option>
+            <option value="gold">Gold Standard</option>
+            <option value="acr">American Carbon Registry</option>
+            <option value="car">Climate Action Reserve</option>
+          </select></div>
+      </div>
+      <div class="row">
+        <div><label>Project ID</label><input name="project_id" required></div>
+        <div><label>Vintage Year</label>
+          <select name="vintage_year" required>
+            <option>2024</option><option>2023</option><option>2022</option>
+            <option>2021</option><option>2020</option><option>2019</option>
+          </select></div>
+      </div>
+      <label>Number of CCUs</label>
+      <input name="quantity" type="number" min="1" step="1" required>
+      <label>Additional Notes (optional)</label>
+      <textarea name="notes"></textarea>
+      <p class="msg" id="ccuMsg"></p>
+      <button class="btn2" type="submit">Submit CCU Request</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Activity Feed</h2>
+    <p>Log of your CCU deposits and BCOX retirements.</p>
+    <ul class="feed" id="feed"><li>Loading…</li></ul>
+  </div>
+
+  <div class="panel">
+    <h2>Retire BCOX Tokens</h2>
+    <p>Permanently burn your BCOX to claim the carbon offset for ESG reporting. This is irreversible.</p>
+    <form id="retForm" enctype="multipart/form-data">
+      <div class="row">
+        <div>
+          <label>Amount to Retire (BCOX)</label>
+          <input id="retAmount" name="amount" type="number" min="0.0001" step="any" placeholder="e.g. 10" required>
+        </div>
+        <div>
+          <label>Equivalent CCU (Carbon Offset)</label>
+          <input id="retEquiv" name="equivalent_ccu" type="text" readonly placeholder="0 CCU (0 Metric Tons CO₂)" style="background:#f3f4f6; cursor:not-allowed;">
+        </div>
+      </div>
+
+      <label>Offset Reason</label>
+      <select name="reason" required>
+        <option value="">Select a reason...</option>
+        <option value="Scope 1 (Direct Emissions)">Scope 1 (Direct Emissions - Fuel, Gas)</option>
+        <option value="Scope 2 (Electricity & Power)">Scope 2 (Indirect Emissions - Purchased Electricity)</option>
+        <option value="Scope 3 (Supply Chain & Travel)">Scope 3 (Business Travel, Logistics & Supply Chain)</option>
+        <option value="Event Offsetting">Event / Conference Offsetting</option>
+        <option value="Product Neutrality">Product / Service Carbon Neutrality</option>
+        <option value="Annual Corporate ESG Target">Annual Corporate ESG Target</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label>Reason Document / Proof (Invoice, Flight Ticket, Audit Report - PDF or Image)</label>
+      <input name="reason_document" type="file" accept=".pdf,.png,.jpg,.jpeg">
+
+      <label>Retirement Note (for ESG record)</label>
+      <textarea name="note" placeholder="e.g., Offsetting Q3 corporate business flights"></textarea>
+
+      <p class="msg" id="retMsg"></p>
+      <button class="btn2 red" type="submit">Retire &amp; Burn BCOX</button>
+    </form>
+  </div>
+</main>
+<footer>BitCarbon (BCOX) · 1 token = 1 verified CCU · Polygon Network</footer>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/wallet.js"></script>
+<script src="assets/js/user.js"></script>
+</body></html>
