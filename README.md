@@ -13,18 +13,7 @@ Put your own hero photos in assets/img/ and set them in the .slide style="--g:ur
 
 ---
 
-## BCOX Portal (login + Django backend)
 
-The `BCOX` page is now a role-based login. The Django API lives in `backend/`.
-
-| Username | Password | Role | Opens |
-|---|---|---|---|
-| superadmin | SuperAdmin@123 | superadmin | admin.html |
-| administrator | Administrator@123 | administrator | admin.html |
-| partner | Partner@123 | partner | admin.html |
-| user | User@123 | user | user.html |
-
-Change these passwords in `backend/accounts/management/commands/seed_users.py` and re-run `python manage.py seed_users`.
 
 ### First-time setup (Windows PowerShell)
 ```powershell
@@ -61,4 +50,4 @@ Django admin (superadmin only): http://127.0.0.1:8000/django-admin/
 
 ### Before going live
 Set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, serve over HTTPS, change all seed passwords, and update `API` in `auth.js`.
-Approving a request updates the database only; on-chain minting on Polygon is not wired in yet.
+
